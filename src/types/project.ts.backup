@@ -1,0 +1,28 @@
+import type React from 'react';
+import { Ionicons } from '@expo/vector-icons';
+
+export type IconName = React.ComponentProps<typeof Ionicons>['name'];
+
+export type Project = {
+  id: string;
+  name: string;
+  type: string;
+  date: string;
+  createdAt: number;
+  icon: IconName;
+  color: string;
+};
+
+export const formats = [
+  { name: 'Instagram post', size: '1080 × 1080', icon: 'logo-instagram' as const },
+  { name: 'Story', size: '1080 × 1920', icon: 'phone-portrait-outline' as const },
+  { name: 'Presentation', size: '1920 × 1080', icon: 'easel-outline' as const },
+  { name: 'Custom canvas', size: 'Choose dimensions', icon: 'resize-outline' as const },
+];
+
+export const projectStyles = [
+  { icon: 'image-outline' as IconName, color: '#344339' },
+  { icon: 'shapes-outline' as IconName, color: '#493633' },
+  { icon: 'easel-outline' as IconName, color: '#343D50' },
+  { icon: 'resize-outline' as IconName, color: '#494333' },
+];

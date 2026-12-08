@@ -1,0 +1,194 @@
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import type { PoplineTemplate } from '../data/templates';
+
+type Props = {
+  template: PoplineTemplate;
+};
+
+export default function TemplatePreview({ template }: Props) {
+  const isStory = template.id === 'story-launch';
+  const isProduct = template.id === 'product-feature';
+
+  return (
+    <View style={styles.frame}>
+      <View
+        style={[
+          styles.canvas,
+          {
+            backgroundColor: template.preview.background,
+            width: isStory ? 79 : 112,
+            height: isStory ? 140 : 112,
+          },
+        ]}
+      >
+        {isStory ? (
+          <>
+            <View
+              style={[
+                styles.storyOrbit,
+                { backgroundColor: template.preview.accent },
+              ]}
+            />
+            <Text
+              style={[
+                styles.storyLabel,
+                { color: template.preview.accent },
+              ]}
+            >
+              AN ANNOUNCEMENT
+            </Text>
+            <Text
+              style={[
+                styles.storyTitle,
+                { color: template.preview.foreground },
+              ]}
+            >
+              SOMETHING
+              {'\n'}NEW IS
+              {'\n'}COMING.
+            </Text>
+            <View
+              style={[
+                styles.storyLine,
+                { backgroundColor: template.preview.accent },
+              ]}
+            />
+          </>
+        ) : isProduct ? (
+          <>
+            <Text style={[styles.productLabel, { color: template.preview.foreground }]}>
+              JUST DROPPED
+            </Text>
+            <View
+              style={[
+                styles.productPanel,
+                { backgroundColor: template.preview.accent },
+              ]}
+            >
+              <Text style={[styles.productTitle, { color: template.preview.foreground }]}>
+                THE NEXT
+                {'\n'}BIG THING.
+              </Text>
+            </View>
+            <Text style={[styles.productFooter, { color: template.preview.foreground }]}>
+              DESIGNED TO STAND OUT
+            </Text>
+          </>
+        ) : (
+          <>
+            <View
+              style={[
+                styles.quoteAccent,
+                { backgroundColor: template.preview.accent },
+              ]}
+            />
+            <Text style={[styles.quoteMark, { color: template.preview.accent }]}>
+              “
+            </Text>
+            <Text
+              style={[
+                styles.quoteTitle,
+                { color: template.preview.foreground },
+              ]}
+            >
+              MAKE IT
+              {'\n'}HAPPEN.
+            </Text>
+            <Text style={[styles.quoteFooter, { color: template.preview.accent }]}>
+              A LITTLE PROGRESS EVERY DAY.
+            </Text>
+          </>
+        )}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  frame: {
+    width: 124,
+    height: 148,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  canvas: {
+    borderRadius: 9,
+    overflow: 'hidden',
+    padding: 9,
+    justifyContent: 'center',
+  },
+  quoteAccent: {
+    width: 29,
+    height: 4,
+    marginBottom: 2,
+  },
+  quoteMark: {
+    fontSize: 38,
+    lineHeight: 38,
+    fontWeight: '900',
+    marginTop: -2,
+  },
+  quoteTitle: {
+    fontSize: 16,
+    lineHeight: 17,
+    fontWeight: '900',
+    letterSpacing: -0.7,
+  },
+  quoteFooter: {
+    fontSize: 4,
+    fontWeight: '900',
+    letterSpacing: 0.5,
+    marginTop: 8,
+  },
+  productLabel: {
+    fontSize: 6,
+    fontWeight: '900',
+    letterSpacing: 1,
+    marginBottom: 5,
+  },
+  productPanel: {
+    flex: 1,
+    borderRadius: 5,
+    justifyContent: 'center',
+    padding: 6,
+  },
+  productTitle: {
+    fontSize: 14,
+    lineHeight: 15,
+    fontWeight: '900',
+    letterSpacing: -0.5,
+  },
+  productFooter: {
+    fontSize: 4,
+    fontWeight: '800',
+    letterSpacing: 0.4,
+    marginTop: 5,
+  },
+  storyOrbit: {
+    position: 'absolute',
+    width: 37,
+    height: 37,
+    borderRadius: 19,
+    opacity: 0.16,
+    top: 17,
+    right: 8,
+  },
+  storyLabel: {
+    fontSize: 5,
+    fontWeight: '900',
+    letterSpacing: 0.7,
+    marginBottom: 9,
+  },
+  storyTitle: {
+    fontSize: 14,
+    lineHeight: 15,
+    fontWeight: '900',
+    letterSpacing: -0.5,
+  },
+  storyLine: {
+    width: 35,
+    height: 2,
+    marginTop: 10,
+  },
+});

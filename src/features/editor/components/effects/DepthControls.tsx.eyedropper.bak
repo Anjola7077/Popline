@@ -1,0 +1,284 @@
+import React from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { C } from '../../../../theme/colors';
+import type { ElementEffects } from '../../../../types/project';
+import { ColorPicker } from '../ColorPicker';
+
+type DepthValue = NonNullable<ElementEffects['depth']>;
+
+type Props = {
+  value?: DepthValue;
+  onChange: (value: DepthValue) => void;
+};
+
+const defaults: DepthValue = {
+  enabled: false,
+  color: '#20242C',
+  distance: 16,
+  angle: 45,
+  opacity: 65,
+  steps: 8,
+};
+
+const swatches = [
+  '#000000',
+  '#20242C',
+  '#52606D',
+  '#FFFFFF',
+  '#C8F36B',
+  '#FF6B6B',
+];
+
+export function DepthControls({ value, onChange }: Props) {
+  const depth = { ...defaults, ...value };
+
+  const update = (patch: Partial<DepthValue>) =>
+    onChange({ ...depth, ...patch });
+
+  const controls = [
+    {
+      key: 'opacity' as const,
+      label: 'OPACITY',
+      min: 0,
+      max: 100,
+      step: 5,
+      suffix: '%',
+    },
+    {
+      key: 'distance' as const,
+      label: 'DISTANCE',
+      min: 1,
+      max: 80,
+      step: 1,
+      suffix: ' px',
+    },
+    {
+      key: 'angle' as const,
+      label: 'ANGLE',
+      min: 0,
+      max: 360,
+      step: 15,
+      suffix: '°',
+    },
+    {
+      key: 'steps' as const,
+      label: 'DEPTH LAYERS',
+      min: 1,
+      max: 20,
+      step: 1,
+      suffix: '',
+    },
+  ];
+
+  return (
+    <View style={styles.panel}>
+      <View style={styles.heading}>
+        <View>
+          <Text style={styles.title}>DEPTH</Text>
+          <Text style={styles.subtitle}>
+            Extrude this element into layered depth
+          </Text>
+        </View>
+
+        <Pressable
+          accessibilityRole="switch"
+          accessibilityState={{ checked: depth.enabled }}
+          onPress={() => update({ enabled: !depth.enabled })}
+          style={[styles.toggle, depth.enabled && styles.toggleActive]}
+        >
+          <Text
+            style={[
+              styles.toggleText,
+              depth.enabled && styles.toggleTextActive,
+            ]}
+          >
+            {depth.enabled ? 'ON' : 'OFF'}
+          </Text>
+        </Pressable>
+      </View>
+
+      {depth.enabled ? (
+        <>
+          <Text style={styles.label}>DEPTH COLOUR</Text>
+          <View style={styles.swatches}>
+            {swatches.map(color => (
+              <Pressable
+                key={color}
+                accessibilityRole="button"
+                accessibilityLabel={`Depth colour ${color}`}
+                onPress={() => update({ color })}
+                style={[
+                  styles.swatch,
+                  { backgroundColor: color },
+                  depth.color === color && styles.swatchSelected,
+                ]}
+              />
+            ))}
+          </View>
+
+          <ColorPicker
+            label="CUSTOM DEPTH COLOUR"
+            color={depth.color}
+            onChange={color => update({ color })}
+          />
+
+          {controls.map(control => (
+            <View key={control.key} style={styles.controlRow}>
+              <Text style={styles.label}>{control.label}</Text>
+
+              <View style={styles.adjuster}>
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() =>
+                    update({
+                      [control.key]: Math.max(
+                        control.min,
+                        depth[control.key] - control.step,
+                      ),
+                    })
+                  }
+                  style={styles.adjustButton}
+                >
+                  <Text style={styles.adjustText}>−</Text>
+                </Pressable>
+
+                <Text style={styles.value}>
+                  {depth[control.key]}{control.suffix}
+                </Text>
+
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() =>
+                    update({
+                      [control.key]: Math.min(
+                        control.max,
+                        depth[control.key] + control.step,
+                      ),
+                    })
+                  }
+                  style={styles.adjustButton}
+                >
+                  <Text style={styles.adjustText}>+</Text>
+                </Pressable>
+              </View>
+            </View>
+          ))}
+        </>
+      ) : (
+        <Text style={styles.hint}>
+          Turn on to control the extrusion colour, direction, distance,
+          opacity and layer count.
+        </Text>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  panel: {
+    backgroundColor: '#111318',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#252932',
+    padding: 14,
+    marginBottom: 12,
+  },
+  heading: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+  title: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '800',
+    letterSpacing: 1,
+  },
+  subtitle: {
+    color: '#858B98',
+    fontSize: 10,
+    marginTop: 4,
+  },
+  toggle: {
+    minWidth: 54,
+    alignItems: 'center',
+    paddingVertical: 7,
+    paddingHorizontal: 12,
+    borderRadius: 8,
+    backgroundColor: '#252932',
+  },
+  toggleActive: {
+    backgroundColor: '#C8F36B',
+  },
+  toggleText: {
+    color: '#AEB4C0',
+    fontSize: 10,
+    fontWeight: '800',
+  },
+  toggleTextActive: {
+    color: '#090A0C',
+  },
+  label: {
+    color: '#858B98',
+    fontSize: 9,
+    fontWeight: '800',
+    letterSpacing: 0.7,
+  },
+  swatches: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+    marginTop: 10,
+    marginBottom: 14,
+  },
+  swatch: {
+    width: 25,
+    height: 25,
+    borderRadius: 13,
+    borderWidth: 1,
+    borderColor: '#555B66',
+  },
+  swatchSelected: {
+    borderColor: C.lime,
+    borderWidth: 3,
+  },
+  controlRow: {
+    minHeight: 42,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderTopWidth: 1,
+    borderTopColor: '#252932',
+  },
+  adjuster: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  adjustButton: {
+    width: 30,
+    height: 30,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+    backgroundColor: '#20242C',
+  },
+  adjustText: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '600',
+  },
+  value: {
+    minWidth: 52,
+    textAlign: 'center',
+    color: '#FFFFFF',
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  hint: {
+    color: '#858B98',
+    fontSize: 11,
+    lineHeight: 17,
+  },
+});

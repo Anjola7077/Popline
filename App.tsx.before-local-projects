@@ -1,0 +1,1085 @@
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  Alert,
+  Animated,
+  Pressable,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+
+const C = {
+  bg: '#090A0C',
+  panel: '#111318',
+  panel2: '#191C22',
+  border: '#262A32',
+  white: '#F5F5F0',
+  muted: '#858B95',
+  dim: '#555C67',
+  lime: '#C8F36B',
+};
+
+const formats = [
+  { name: 'Instagram post', size: '1080 × 1080', icon: 'logo-instagram' as const },
+  { name: 'Story', size: '1080 × 1920', icon: 'phone-portrait-outline' as const },
+  { name: 'Presentation', size: '1920 × 1080', icon: 'easel-outline' as const },
+  { name: 'Custom canvas', size: 'Choose dimensions', icon: 'resize-outline' as const },
+];
+
+const projects = [
+  { name: 'Untitled design', type: 'Instagram post', date: 'Recently edited', icon: 'image-outline' as const, color: '#344339' },
+  { name: 'Creative direction', type: 'Story design', date: 'Recently edited', icon: 'shapes-outline' as const, color: '#493633' },
+];
+
+type IconName = React.ComponentProps<typeof Ionicons>['name'];
+
+function IconButton({
+  icon,
+  onPress,
+}: {
+  icon: IconName;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable style={styles.iconButton} onPress={onPress}>
+      <Ionicons name={icon} size={20} color={C.white} />
+    </Pressable>
+  );
+}
+
+function SectionHeading({
+  title,
+  action,
+  onAction,
+}: {
+  title: string;
+  action?: string;
+  onAction?: () => void;
+}) {
+  return (
+    <View style={styles.sectionHeading}>
+      <Text style={styles.sectionTitle}>{title}</Text>
+      {action && (
+        <Pressable onPress={onAction} style={styles.sectionAction}>
+          <Text style={styles.actionText}>{action}</Text>
+          <Ionicons name="arrow-forward" size={13} color={C.lime} />
+        </Pressable>
+      )}
+    </View>
+  );
+}
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState('Home');
+  const [projectQuery, setProjectQuery] = useState('');
+  const [projectFilter, setProjectFilter] = useState('All');
+  const [projectSort, setProjectSort] = useState<'Recent' | 'A-Z'>('Recent');
+
+  const entrance = useRef(new Animated.Value(0)).current;
+  const floating = useRef(new Animated.Value(0)).current;
+  const createScale = useRef(new Animated.Value(1)).current;
+
+  const navAnimations = useRef([
+    new Animated.Value(1),
+    new Animated.Value(0),
+    new Animated.Value(0),
+    new Animated.Value(0),
+  ]).current;
+
+  useEffect(() => {
+    Animated.timing(entrance, {
+      toValue: 1,
+      duration: 700,
+      useNativeDriver: true,
+    }).start();
+
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(floating, {
+          toValue: 1,
+          duration: 2200,
+          useNativeDriver: true,
+        }),
+        Animated.timing(floating, {
+          toValue: 0,
+          duration: 2200,
+          useNativeDriver: true,
+        }),
+      ]),
+    );
+
+    loop.start();
+
+    return () => loop.stop();
+  }, [entrance, floating]);
+
+  useEffect(() => {
+    const tabs = ['Home', 'Projects', 'Explore', 'Settings'];
+
+    navAnimations.forEach((animation, index) => {
+      Animated.spring(animation, {
+        toValue: activeTab === tabs[index] ? 1 : 0,
+        friction: 7,
+        tension: 90,
+        useNativeDriver: false,
+      }).start();
+    });
+  }, [activeTab]);
+
+  const showComingSoon = (feature: string) => {
+    Alert.alert(
+      feature,
+      'This feature is part of the upcoming Popline editor.',
+      [{ text: 'Understood' }],
+    );
+  };
+
+  const pressCreate = (pressed: boolean) => {
+    Animated.spring(createScale, {
+      toValue: pressed ? 0.97 : 1,
+      useNativeDriver: true,
+      speed: 22,
+      bounciness: 5,
+    }).start();
+  };
+
+  const visibleProjects = projects
+    .filter((project) => {
+      const query = projectQuery.trim().toLowerCase();
+      const matchesQuery =
+        project.name.toLowerCase().includes(query) ||
+        project.type.toLowerCase().includes(query);
+
+      const matchesFilter =
+        projectFilter === 'All' ||
+        (projectFilter === 'Posts' && project.type.toLowerCase().includes('post')) ||
+        (projectFilter === 'Stories' && project.type.toLowerCase().includes('story')) ||
+        (projectFilter === 'Presentations' && project.type.toLowerCase().includes('presentation'));
+
+      return matchesQuery && matchesFilter;
+    })
+    .sort((a, b) =>
+      projectSort === 'A-Z'
+        ? a.name.localeCompare(b.name)
+        : 0
+    );
+
+  const translateY = entrance.interpolate({
+    inputRange: [0, 1],
+    outputRange: [20, 0],
+  });
+
+  const floatY = floating.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, -8],
+  });
+
+  return (
+    <View style={styles.screen}>
+      <StatusBar barStyle="light-content" />
+
+      <View style={styles.header}>
+        <View style={styles.brandContainer}>
+          <View style={styles.brandIcon}>
+            <Ionicons name="aperture" size={22} color={C.bg} />
+          </View>
+          <View>
+            <Text style={styles.brand}>
+              popline<Text style={styles.brandAccent}>.</Text>
+            </Text>
+            <Text style={styles.brandCaption}>CREATIVE STUDIO</Text>
+          </View>
+        </View>
+
+        <IconButton
+          icon="person-outline"
+          onPress={() => showComingSoon('Your profile')}
+        />
+      </View>
+
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.content}
+      >
+        <Animated.View
+          style={{
+            opacity: entrance,
+            transform: [{ translateY }],
+          }}
+        >
+          {activeTab === 'Home' ? (
+            <>
+          <View style={styles.hero}>
+            <View style={styles.heroCopy}>
+              <Text style={styles.eyebrow}>YOUR CREATIVE SPACE</Text>
+              <Text style={styles.heroTitle}>
+                Ideas deserve{'\n'}
+                <Text style={styles.heroMuted}>to take shape.</Text>
+              </Text>
+            </View>
+
+            <Animated.View
+              style={[
+                styles.orbit,
+                { transform: [{ translateY: floatY }] },
+              ]}
+            >
+              <View style={styles.orbitInner}>
+                <Ionicons name="sparkles" size={27} color={C.lime} />
+              </View>
+            </Animated.View>
+          </View>
+
+          <Text style={styles.heroDescription}>
+            Imagine it. Design it. Make it yours.
+          </Text>
+
+          <Animated.View style={{ transform: [{ scale: createScale }] }}>
+            <Pressable
+              style={styles.createCard}
+              onPress={() => showComingSoon('New design')}
+              onPressIn={() => pressCreate(true)}
+              onPressOut={() => pressCreate(false)}
+            >
+              <View style={styles.createTop}>
+                <View style={styles.createIcon}>
+                  <Ionicons name="add" size={27} color={C.bg} />
+                </View>
+                <View style={styles.createBadge}>
+                  <View style={styles.statusDot} />
+                  <Text style={styles.createBadgeText}>YOUR NEXT IDEA</Text>
+                </View>
+              </View>
+
+              <View style={styles.createBottom}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.createTitle}>Create something new</Text>
+                  <Text style={styles.createSubtitle}>
+                    Start with a blank canvas
+                  </Text>
+                </View>
+                <Ionicons name="arrow-forward" size={23} color={C.bg} />
+              </View>
+            </Pressable>
+          </Animated.View>
+
+          <SectionHeading
+            title="Start creating"
+            action="All formats"
+            onAction={() => showComingSoon('All formats')}
+          />
+
+          <View style={styles.formatGrid}>
+            {formats.map((format) => (
+              <Pressable
+                key={format.name}
+                style={({ pressed }) => [
+                  styles.formatCard,
+                  pressed && styles.pressed,
+                ]}
+                onPress={() => showComingSoon(format.name)}
+              >
+                <View style={styles.formatTop}>
+                  <View style={styles.formatIcon}>
+                    <Ionicons
+                      name={format.icon}
+                      size={21}
+                      color={C.lime}
+                    />
+                  </View>
+                  <Ionicons
+                    name="arrow-forward"
+                    size={13}
+                    color={C.dim}
+                  />
+                </View>
+                <Text style={styles.formatName}>{format.name}</Text>
+                <Text style={styles.formatSize}>{format.size}</Text>
+              </Pressable>
+            ))}
+          </View>
+
+          <SectionHeading
+            title="Recent projects"
+            action="View all"
+            onAction={() => setActiveTab('Projects')}
+          />
+
+          <View style={styles.projectList}>
+            {projects.map((project, index) => (
+              <Pressable
+                key={project.name}
+                style={({ pressed }) => [
+                  styles.projectRow,
+                  pressed && styles.pressed,
+                ]}
+                onPress={() => showComingSoon(project.name)}
+              >
+                <View
+                  style={[
+                    styles.projectArtwork,
+                    { backgroundColor: project.color },
+                  ]}
+                >
+                  <Ionicons name={project.icon} size={26} color="#F3F0E7" />
+                  <View style={styles.artworkRing} />
+                  <Text style={styles.artworkNumber}>0{index + 1}</Text>
+                </View>
+
+                <View style={styles.projectInfo}>
+                  <Text style={styles.projectName}>{project.name}</Text>
+                  <Text style={styles.projectType}>{project.type}</Text>
+                  <Text style={styles.projectDate}>{project.date}</Text>
+                </View>
+
+                <Ionicons
+                  name="ellipsis-horizontal"
+                  size={21}
+                  color={C.muted}
+                />
+              </Pressable>
+            ))}
+          </View>
+
+          <View style={styles.footer}>
+            <Ionicons name="infinite-outline" size={18} color={C.dim} />
+            <Text style={styles.footerText}>
+              YOUR IDEAS. YOUR SPACE. YOUR RULES.
+            </Text>
+          </View>
+            </>
+          ) : activeTab === 'Projects' ? (
+            <View style={styles.library}>
+              <Text style={styles.eyebrow}>YOUR WORKSPACE</Text>
+              <Text style={styles.libraryTitle}>Projects</Text>
+              <Text style={styles.librarySubtitle}>
+                Every idea starts somewhere.
+              </Text>
+
+              <View style={styles.searchBox}>
+                <Ionicons name="search-outline" size={19} color={C.muted} />
+                <TextInput
+                  value={projectQuery}
+                  onChangeText={setProjectQuery}
+                  placeholder="Search your projects..."
+                  placeholderTextColor={C.dim}
+                  style={styles.searchInput}
+                  selectionColor={C.lime}
+                  returnKeyType="search"
+                />
+                {projectQuery.length > 0 && (
+                  <Pressable onPress={() => setProjectQuery('')}>
+                    <Ionicons name="close-circle" size={19} color={C.muted} />
+                  </Pressable>
+                )}
+              </View>
+
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.filterList}
+              >
+                {['All', 'Posts', 'Stories', 'Presentations'].map((filter) => {
+                  const selected = projectFilter === filter;
+
+                  return (
+                    <Pressable
+                      key={filter}
+                      onPress={() => setProjectFilter(filter)}
+                      style={[
+                        styles.filterChip,
+                        selected && styles.filterChipActive,
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          styles.filterText,
+                          selected && styles.filterTextActive,
+                        ]}
+                      >
+                        {filter}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </ScrollView>
+
+              <View style={styles.libraryToolbar}>
+                <Text style={styles.resultCount}>
+                  {visibleProjects.length} {visibleProjects.length === 1 ? 'PROJECT' : 'PROJECTS'}
+                </Text>
+
+                <Pressable
+                  style={styles.sortButton}
+                  onPress={() =>
+                    setProjectSort((current) =>
+                      current === 'Recent' ? 'A-Z' : 'Recent'
+                    )
+                  }
+                >
+                  <Ionicons name="swap-vertical-outline" size={15} color={C.lime} />
+                  <Text style={styles.sortText}>
+                    {projectSort === 'Recent' ? 'Recent' : 'A–Z'}
+                  </Text>
+                </Pressable>
+              </View>
+
+              {visibleProjects.length > 0 ? (
+                <View style={styles.projectList}>
+                  {visibleProjects.map((project, index) => (
+                    <Pressable
+                      key={project.name}
+                      style={({ pressed }) => [
+                        styles.projectRow,
+                        pressed && styles.pressed,
+                      ]}
+                      onPress={() => showComingSoon(project.name)}
+                    >
+                      <View
+                        style={[
+                          styles.projectArtwork,
+                          { backgroundColor: project.color },
+                        ]}
+                      >
+                        <Ionicons
+                          name={project.icon}
+                          size={27}
+                          color="#F3F0E7"
+                        />
+                        <View style={styles.artworkRing} />
+                        <Text style={styles.artworkNumber}>
+                          0{index + 1}
+                        </Text>
+                      </View>
+
+                      <View style={styles.projectInfo}>
+                        <Text style={styles.projectName}>{project.name}</Text>
+                        <Text style={styles.projectType}>{project.type}</Text>
+                        <Text style={styles.projectDate}>
+                          Sample preview
+                        </Text>
+                      </View>
+
+                      <Ionicons
+                        name="ellipsis-horizontal"
+                        size={21}
+                        color={C.muted}
+                      />
+                    </Pressable>
+                  ))}
+                </View>
+              ) : (
+                <View style={styles.emptyProjects}>
+                  <View style={styles.emptyIcon}>
+                    <Ionicons
+                      name="search-outline"
+                      size={27}
+                      color={C.lime}
+                    />
+                  </View>
+                  <Text style={styles.emptyTitle}>Nothing found</Text>
+                  <Text style={styles.emptyDescription}>
+                    Try another search or change your filters.
+                  </Text>
+                  <Pressable
+                    onPress={() => {
+                      setProjectQuery('');
+                      setProjectFilter('All');
+                    }}
+                  >
+                    <Text style={styles.resetText}>Clear filters</Text>
+                  </Pressable>
+                </View>
+              )}
+
+              <View style={styles.libraryNote}>
+                <Ionicons name="information-circle-outline" size={16} color={C.dim} />
+                <Text style={styles.libraryNoteText}>
+                  These are sample previews. Your saved designs will appear here once local project storage is implemented.
+                </Text>
+              </View>
+            </View>
+          ) : (
+            <View style={styles.placeholderScreen}>
+              <View style={styles.emptyIcon}>
+                <Ionicons
+                  name={activeTab === 'Explore' ? 'compass-outline' : 'settings-outline'}
+                  size={28}
+                  color={C.lime}
+                />
+              </View>
+              <Text style={styles.libraryTitle}>{activeTab}</Text>
+              <Text style={styles.emptyDescription}>
+                {activeTab === 'Explore'
+                  ? 'A space for inspiration, templates and creative discoveries.'
+                  : 'Your Popline preferences and creative workspace controls.'}
+              </Text>
+              <Text style={styles.comingSoonLabel}>COMING SOON</Text>
+            </View>
+          )}
+        </Animated.View>
+      </ScrollView>
+
+      <View style={styles.bottomBar}>
+        {[
+          { name: 'Home', active: 'home', inactive: 'home-outline' },
+          { name: 'Projects', active: 'folder', inactive: 'folder-outline' },
+          { name: 'Explore', active: 'compass', inactive: 'compass-outline' },
+          { name: 'Settings', active: 'settings', inactive: 'settings-outline' },
+        ].map((tab, index) => {
+          const selected = activeTab === tab.name;
+          const animation = navAnimations[index];
+
+          return (
+            <Pressable
+              key={tab.name}
+              style={styles.tab}
+              onPress={() => setActiveTab(tab.name)}
+            >
+              <Animated.View
+                style={[
+                  styles.tabIconWrap,
+                  {
+                    backgroundColor: animation.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: ['transparent', '#26301C'],
+                    }),
+                    transform: [{
+                      scale: animation.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [0.88, 1.08],
+                      }),
+                    }],
+                  },
+                ]}
+              >
+                <Ionicons
+                  name={(selected ? tab.active : tab.inactive) as IconName}
+                  size={21}
+                  color={selected ? C.lime : C.muted}
+                />
+              </Animated.View>
+
+              <Animated.Text
+                style={[
+                  styles.tabLabel,
+                  {
+                    color: animation.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: [C.muted, C.lime],
+                    }),
+                    opacity: animation,
+                    height: animation.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: [0, 12],
+                    }),
+                    transform: [{
+                      translateY: animation.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [5, 0],
+                      }),
+                    }],
+                  },
+                ]}
+              >
+                {tab.name}
+              </Animated.Text>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: C.bg,
+  },
+  header: {
+    height: 76,
+    paddingHorizontal: 22,
+    borderBottomWidth: 1,
+    borderBottomColor: '#20232A',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  brandContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  brandIcon: {
+    width: 37,
+    height: 37,
+    borderRadius: 13,
+    backgroundColor: C.lime,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  brand: {
+    color: C.white,
+    fontSize: 24,
+    fontWeight: '900',
+    letterSpacing: -1.5,
+  },
+  brandAccent: {
+    color: C.lime,
+  },
+  brandCaption: {
+    color: C.dim,
+    fontSize: 8,
+    fontWeight: '800',
+    letterSpacing: 1.7,
+    marginTop: -2,
+  },
+  iconButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 14,
+    backgroundColor: C.panel2,
+    borderWidth: 1,
+    borderColor: C.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  content: {
+    paddingHorizontal: 21,
+    paddingTop: 32,
+    paddingBottom: 125,
+  },
+  hero: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  heroCopy: {
+    flex: 1,
+  },
+  eyebrow: {
+    color: C.lime,
+    fontSize: 9,
+    fontWeight: '800',
+    letterSpacing: 2,
+    marginBottom: 14,
+  },
+  heroTitle: {
+    color: C.white,
+    fontSize: 35,
+    lineHeight: 41,
+    fontWeight: '800',
+    letterSpacing: -1.7,
+  },
+  heroMuted: {
+    color: '#858B95',
+  },
+  orbit: {
+    width: 73,
+    height: 73,
+    borderRadius: 37,
+    borderWidth: 1,
+    borderColor: '#465235',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 8,
+  },
+  orbitInner: {
+    width: 53,
+    height: 53,
+    borderRadius: 27,
+    backgroundColor: '#202A17',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  heroDescription: {
+    color: C.muted,
+    fontSize: 12,
+    marginTop: 13,
+    marginBottom: 26,
+  },
+  createCard: {
+    minHeight: 160,
+    backgroundColor: C.lime,
+    borderRadius: 20,
+    padding: 19,
+    marginBottom: 34,
+    justifyContent: 'space-between',
+  },
+  createTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  createIcon: {
+    width: 43,
+    height: 43,
+    borderRadius: 14,
+    backgroundColor: '#ACD955',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  createBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    backgroundColor: '#B3DF61',
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    borderRadius: 20,
+  },
+  statusDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: '#40551F',
+  },
+  createBadgeText: {
+    color: '#40551F',
+    fontSize: 8,
+    fontWeight: '900',
+    letterSpacing: 1,
+  },
+  createBottom: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  createTitle: {
+    color: '#171B10',
+    fontSize: 17,
+    fontWeight: '800',
+    letterSpacing: -0.5,
+  },
+  createSubtitle: {
+    color: '#4A5A31',
+    fontSize: 11,
+    marginTop: 6,
+  },
+  sectionHeading: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 15,
+  },
+  sectionTitle: {
+    color: C.white,
+    fontSize: 16,
+    fontWeight: '800',
+    letterSpacing: -0.4,
+  },
+  sectionAction: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  actionText: {
+    color: C.lime,
+    fontSize: 11,
+    fontWeight: '600',
+  },
+  formatGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    marginBottom: 33,
+  },
+  formatCard: {
+    width: '48.3%',
+    height: 113,
+    padding: 13,
+    borderRadius: 16,
+    backgroundColor: C.panel,
+    borderWidth: 1,
+    borderColor: C.border,
+    justifyContent: 'space-between',
+    marginBottom: 10,
+  },
+  formatTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  formatIcon: {
+    width: 35,
+    height: 35,
+    borderRadius: 11,
+    backgroundColor: '#22291B',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  formatName: {
+    color: C.white,
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  formatSize: {
+    color: C.muted,
+    fontSize: 9,
+  },
+  projectList: {
+    gap: 11,
+  },
+  projectRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 10,
+    borderRadius: 16,
+    backgroundColor: C.panel,
+    borderWidth: 1,
+    borderColor: C.border,
+  },
+  projectArtwork: {
+    width: 62,
+    height: 65,
+    borderRadius: 11,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  artworkRing: {
+    position: 'absolute',
+    width: 45,
+    height: 45,
+    borderRadius: 23,
+    borderWidth: 1,
+    borderColor: '#FFFFFF30',
+    top: -18,
+    right: -10,
+  },
+  artworkNumber: {
+    position: 'absolute',
+    bottom: 5,
+    right: 7,
+    color: '#FFFFFF99',
+    fontSize: 8,
+    fontWeight: '800',
+  },
+  projectInfo: {
+    flex: 1,
+    marginLeft: 13,
+  },
+  projectName: {
+    color: C.white,
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  projectType: {
+    color: C.muted,
+    fontSize: 10,
+    marginTop: 5,
+  },
+  projectDate: {
+    color: C.dim,
+    fontSize: 9,
+    marginTop: 5,
+  },
+  footer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 9,
+    marginTop: 32,
+  },
+  footerText: {
+    color: C.dim,
+    fontSize: 8,
+    fontWeight: '800',
+    letterSpacing: 1.3,
+  },
+  library: {
+    flex: 1,
+  },
+  libraryTitle: {
+    color: C.white,
+    fontSize: 34,
+    fontWeight: '900',
+    letterSpacing: -1.5,
+    marginTop: 7,
+  },
+  librarySubtitle: {
+    color: C.muted,
+    fontSize: 12,
+    marginTop: 7,
+    marginBottom: 25,
+  },
+  searchBox: {
+    height: 51,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 11,
+    paddingHorizontal: 15,
+    backgroundColor: C.panel,
+    borderWidth: 1,
+    borderColor: C.border,
+    borderRadius: 15,
+  },
+  searchInput: {
+    flex: 1,
+    color: C.white,
+    fontSize: 12,
+    paddingVertical: 0,
+  },
+  filterList: {
+    gap: 8,
+    paddingVertical: 19,
+  },
+  filterChip: {
+    paddingHorizontal: 15,
+    paddingVertical: 9,
+    borderRadius: 20,
+    backgroundColor: C.panel,
+    borderWidth: 1,
+    borderColor: C.border,
+  },
+  filterChipActive: {
+    backgroundColor: '#29351C',
+    borderColor: '#586D37',
+  },
+  filterText: {
+    color: C.muted,
+    fontSize: 10,
+    fontWeight: '700',
+  },
+  filterTextActive: {
+    color: C.lime,
+  },
+  libraryToolbar: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 14,
+  },
+  resultCount: {
+    color: C.dim,
+    fontSize: 9,
+    fontWeight: '800',
+    letterSpacing: 1.2,
+  },
+  sortButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    paddingHorizontal: 11,
+    paddingVertical: 8,
+    borderRadius: 11,
+    backgroundColor: C.panel2,
+  },
+  sortText: {
+    color: C.white,
+    fontSize: 10,
+    fontWeight: '600',
+  },
+  emptyProjects: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 65,
+    paddingHorizontal: 25,
+    backgroundColor: C.panel,
+    borderWidth: 1,
+    borderColor: C.border,
+    borderRadius: 20,
+  },
+  emptyIcon: {
+    width: 58,
+    height: 58,
+    borderRadius: 20,
+    backgroundColor: '#22291B',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 17,
+  },
+  emptyTitle: {
+    color: C.white,
+    fontSize: 17,
+    fontWeight: '800',
+  },
+  emptyDescription: {
+    color: C.muted,
+    fontSize: 11,
+    lineHeight: 18,
+    textAlign: 'center',
+    marginTop: 9,
+  },
+  resetText: {
+    color: C.lime,
+    fontSize: 11,
+    fontWeight: '800',
+    marginTop: 19,
+  },
+  libraryNote: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 9,
+    marginTop: 24,
+    paddingHorizontal: 5,
+  },
+  libraryNoteText: {
+    flex: 1,
+    color: C.dim,
+    fontSize: 9,
+    lineHeight: 15,
+  },
+  placeholderScreen: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 25,
+    paddingVertical: 100,
+  },
+  comingSoonLabel: {
+    color: C.lime,
+    fontSize: 9,
+    fontWeight: '900',
+    letterSpacing: 2,
+    marginTop: 22,
+  },
+  bottomBar: {
+    position: 'absolute',
+    left: 18,
+    right: 18,
+    bottom: 20,
+    height: 74,
+    backgroundColor: '#15181D',
+    borderWidth: 1,
+    borderColor: '#343A42',
+    borderRadius: 28,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    paddingHorizontal: 7,
+    paddingVertical: 7,
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 9 },
+    shadowOpacity: 0.38,
+    shadowRadius: 18,
+    elevation: 16,
+  },
+  tab: {
+    flex: 1,
+    height: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 3,
+  },
+  tabIconWrap: {
+    width: 47,
+    height: 39,
+    borderRadius: 15,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tabLabel: {
+    fontSize: 9,
+    fontWeight: '700',
+    overflow: 'hidden',
+  },
+  pressed: {
+    opacity: 0.7,
+  },
+});

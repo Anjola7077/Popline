@@ -1,0 +1,418 @@
+[
+  {
+    "id": "inter",
+    "name": "Inter",
+    "category": "Sans-serif",
+    "filename": "inter.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "roboto",
+    "name": "Roboto",
+    "category": "Sans-serif",
+    "filename": "roboto.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/roboto/Roboto%5Bwdth%2Cwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "opensans",
+    "name": "Open Sans",
+    "category": "Sans-serif",
+    "filename": "opensans.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/opensans/OpenSans%5Bwdth%2Cwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "lato",
+    "name": "Lato",
+    "category": "Sans-serif",
+    "filename": "lato.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/lato/Lato-Regular.ttf",
+    "variable": false
+  },
+  {
+    "id": "montserrat",
+    "name": "Montserrat",
+    "category": "Sans-serif",
+    "filename": "montserrat.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "poppins",
+    "name": "Poppins",
+    "category": "Sans-serif",
+    "filename": "poppins.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-Regular.ttf",
+    "variable": false
+  },
+  {
+    "id": "nunito",
+    "name": "Nunito",
+    "category": "Sans-serif",
+    "filename": "nunito.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/nunito/Nunito%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "nunitosans",
+    "name": "Nunito Sans",
+    "category": "Sans-serif",
+    "filename": "nunitosans.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/nunitosans/NunitoSans%5BYTLC%2Copsz%2Cwdth%2Cwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "raleway",
+    "name": "Raleway",
+    "category": "Sans-serif",
+    "filename": "raleway.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/raleway/Raleway%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "worksans",
+    "name": "Work Sans",
+    "category": "Sans-serif",
+    "filename": "worksans.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/worksans/WorkSans%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "manrope",
+    "name": "Manrope",
+    "category": "Sans-serif",
+    "filename": "manrope.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/Manrope%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "plusjakartasans",
+    "name": "Plusjakarta Sans",
+    "category": "Sans-serif",
+    "filename": "plusjakartasans.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/plusjakartasans/PlusJakartaSans%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "outfit",
+    "name": "Outfit",
+    "category": "Modern",
+    "filename": "outfit.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/outfit/Outfit%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "urbanist",
+    "name": "Urbanist",
+    "category": "Modern",
+    "filename": "urbanist.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/urbanist/Urbanist%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "rubik",
+    "name": "Rubik",
+    "category": "Modern",
+    "filename": "rubik.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/rubik/Rubik%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "oswald",
+    "name": "Oswald",
+    "category": "Modern",
+    "filename": "oswald.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/oswald/Oswald%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "robotocondensed",
+    "name": "Robotocondensed",
+    "category": "Modern",
+    "filename": "robotocondensed.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/robotocondensed/RobotoCondensed%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "barlow",
+    "name": "Barlow",
+    "category": "Modern",
+    "filename": "barlow.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/barlow/Barlow-Regular.ttf",
+    "variable": false
+  },
+  {
+    "id": "archivo",
+    "name": "Archivo",
+    "category": "Modern",
+    "filename": "archivo.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivo/Archivo%5Bwdth%2Cwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "cabin",
+    "name": "Cabin",
+    "category": "Modern",
+    "filename": "cabin.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cabin/Cabin%5Bwdth%2Cwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "karla",
+    "name": "Karla",
+    "category": "Modern",
+    "filename": "karla.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/karla/Karla%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "mukta",
+    "name": "Mukta",
+    "category": "Modern",
+    "filename": "mukta.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/mukta/Mukta-Regular.ttf",
+    "variable": false
+  },
+  {
+    "id": "sourcesans3",
+    "name": "Source Sans3",
+    "category": "Modern",
+    "filename": "sourcesans3.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/sourcesans3/SourceSans3%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "ubuntu",
+    "name": "Ubuntu",
+    "category": "Modern",
+    "filename": "ubuntu.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ufl/ubuntu/Ubuntu-Regular.ttf",
+    "variable": false
+  },
+  {
+    "id": "merriweather",
+    "name": "Merriweather",
+    "category": "Serif",
+    "filename": "merriweather.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/merriweather/Merriweather%5Bopsz%2Cwdth%2Cwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "playfairdisplay",
+    "name": "Playfairdisplay",
+    "category": "Serif",
+    "filename": "playfairdisplay.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "lora",
+    "name": "Lora",
+    "category": "Serif",
+    "filename": "lora.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/lora/Lora%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "librebaskerville",
+    "name": "Librebaskerville",
+    "category": "Serif",
+    "filename": "librebaskerville.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/librebaskerville/LibreBaskerville%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "crimsontext",
+    "name": "Crimsontext",
+    "category": "Serif",
+    "filename": "crimsontext.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/crimsontext/CrimsonText-Regular.ttf",
+    "variable": false
+  },
+  {
+    "id": "cormorantgaramond",
+    "name": "Cormorantgaramond",
+    "category": "Serif",
+    "filename": "cormorantgaramond.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "ebgaramond",
+    "name": "Ebgaramond",
+    "category": "Serif",
+    "filename": "ebgaramond.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/ebgaramond/EBGaramond%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "dmserifdisplay",
+    "name": "Dmserifdisplay",
+    "category": "Serif",
+    "filename": "dmserifdisplay.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/dmserifdisplay/DMSerifDisplay-Regular.ttf",
+    "variable": false
+  },
+  {
+    "id": "bodonimoda",
+    "name": "Bodonimoda",
+    "category": "Serif",
+    "filename": "bodonimoda.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/bodonimoda/BodoniModa%5Bopsz%2Cwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "fraunces",
+    "name": "Fraunces",
+    "category": "Serif",
+    "filename": "fraunces.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/fraunces/Fraunces%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "abrilfatface",
+    "name": "Abrilfatface",
+    "category": "Display",
+    "filename": "abrilfatface.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/abrilfatface/AbrilFatface-Regular.ttf",
+    "variable": false
+  },
+  {
+    "id": "cinzel",
+    "name": "Cinzel",
+    "category": "Display",
+    "filename": "cinzel.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cinzel/Cinzel%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "josefinsans",
+    "name": "Josefin Sans",
+    "category": "Display",
+    "filename": "josefinsans.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/josefinsans/JosefinSans%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "anton",
+    "name": "Anton",
+    "category": "Display",
+    "filename": "anton.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf",
+    "variable": false
+  },
+  {
+    "id": "bebasneue",
+    "name": "Bebasneue",
+    "category": "Display",
+    "filename": "bebasneue.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/bebasneue/BebasNeue-Regular.ttf",
+    "variable": false
+  },
+  {
+    "id": "righteous",
+    "name": "Righteous",
+    "category": "Display",
+    "filename": "righteous.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/righteous/Righteous-Regular.ttf",
+    "variable": false
+  },
+  {
+    "id": "pressstart2p",
+    "name": "Pressstart2P",
+    "category": "Display",
+    "filename": "pressstart2p.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/pressstart2p/PressStart2P-Regular.ttf",
+    "variable": false
+  },
+  {
+    "id": "permanentmarker",
+    "name": "Permanentmarker",
+    "category": "Handwriting",
+    "filename": "permanentmarker.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/apache/permanentmarker/PermanentMarker-Regular.ttf",
+    "variable": false
+  },
+  {
+    "id": "caveat",
+    "name": "Caveat",
+    "category": "Handwriting",
+    "filename": "caveat.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/caveat/Caveat%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "dancingscript",
+    "name": "Dancingscript",
+    "category": "Handwriting",
+    "filename": "dancingscript.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/dancingscript/DancingScript%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "pacifico",
+    "name": "Pacifico",
+    "category": "Handwriting",
+    "filename": "pacifico.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/pacifico/Pacifico-Regular.ttf",
+    "variable": false
+  },
+  {
+    "id": "greatvibes",
+    "name": "Greatvibes",
+    "category": "Handwriting",
+    "filename": "greatvibes.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/greatvibes/GreatVibes-Regular.ttf",
+    "variable": false
+  },
+  {
+    "id": "satisfy",
+    "name": "Satisfy",
+    "category": "Handwriting",
+    "filename": "satisfy.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/apache/satisfy/Satisfy-Regular.ttf",
+    "variable": false
+  },
+  {
+    "id": "kaushanscript",
+    "name": "Kaushanscript",
+    "category": "Handwriting",
+    "filename": "kaushanscript.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/kaushanscript/KaushanScript-Regular.ttf",
+    "variable": false
+  },
+  {
+    "id": "firacode",
+    "name": "Firacode",
+    "category": "Monospace",
+    "filename": "firacode.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/firacode/FiraCode%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "jetbrainsmono",
+    "name": "Jetbrainsmono",
+    "category": "Monospace",
+    "filename": "jetbrainsmono.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf",
+    "variable": true
+  },
+  {
+    "id": "spacemono",
+    "name": "Spacemono",
+    "category": "Monospace",
+    "filename": "spacemono.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/spacemono/SpaceMono-Regular.ttf",
+    "variable": false
+  },
+  {
+    "id": "sourcecodepro",
+    "name": "Sourcecodepro",
+    "category": "Monospace",
+    "filename": "sourcecodepro.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/sourcecodepro/SourceCodePro%5Bwght%5D.ttf",
+    "variable": true
+  }
+]

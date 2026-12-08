@@ -1,0 +1,274 @@
+import React from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { C } from '../../../../theme/colors';
+import type { ElementEffects } from '../../../../types/project';
+import { ColorPicker } from '../ColorPicker';
+
+type GlowValue = NonNullable<ElementEffects['glow']>;
+
+type Props = {
+  value?: GlowValue;
+  onChange: (value: GlowValue) => void;
+};
+
+const defaults: GlowValue = {
+  enabled: false,
+  color: '#C8F36B',
+  intensity: 70,
+  spread: 16,
+  opacity: 75,
+};
+
+const swatches = [
+  '#C8F36B',
+  '#FFFFFF',
+  '#66C7FF',
+  '#A78BFA',
+  '#FF6B6B',
+  '#FFB86B',
+];
+
+export function GlowControls({ value, onChange }: Props) {
+  const glow = { ...defaults, ...value };
+
+  const update = (patch: Partial<GlowValue>) =>
+    onChange({ ...glow, ...patch });
+
+  const controls = [
+    {
+      key: 'intensity' as const,
+      label: 'INTENSITY',
+      min: 0,
+      max: 100,
+      step: 5,
+      suffix: '%',
+    },
+    {
+      key: 'spread' as const,
+      label: 'SPREAD',
+      min: 1,
+      max: 60,
+      step: 1,
+      suffix: ' px',
+    },
+    {
+      key: 'opacity' as const,
+      label: 'OPACITY',
+      min: 0,
+      max: 100,
+      step: 5,
+      suffix: '%',
+    },
+  ];
+
+  return (
+    <View style={styles.panel}>
+      <View style={styles.heading}>
+        <View>
+          <Text style={styles.title}>GLOW</Text>
+          <Text style={styles.subtitle}>
+            Surround this element with a soft halo
+          </Text>
+        </View>
+
+        <Pressable
+          accessibilityRole="switch"
+          accessibilityState={{ checked: glow.enabled }}
+          onPress={() => update({ enabled: !glow.enabled })}
+          style={[styles.toggle, glow.enabled && styles.toggleActive]}
+        >
+          <Text
+            style={[
+              styles.toggleText,
+              glow.enabled && styles.toggleTextActive,
+            ]}
+          >
+            {glow.enabled ? 'ON' : 'OFF'}
+          </Text>
+        </Pressable>
+      </View>
+
+      {glow.enabled ? (
+        <>
+          <Text style={styles.label}>GLOW COLOUR</Text>
+          <View style={styles.swatches}>
+            {swatches.map(color => (
+              <Pressable
+                key={color}
+                accessibilityRole="button"
+                accessibilityLabel={`Glow colour ${color}`}
+                onPress={() => update({ color })}
+                style={[
+                  styles.swatch,
+                  { backgroundColor: color },
+                  glow.color === color && styles.swatchSelected,
+                ]}
+              />
+            ))}
+          </View>
+
+          <ColorPicker
+            label="CUSTOM GLOW COLOUR"
+            color={glow.color}
+            onChange={color => update({ color })}
+          />
+
+          {controls.map(control => (
+            <View key={control.key} style={styles.controlRow}>
+              <Text style={styles.label}>{control.label}</Text>
+
+              <View style={styles.adjuster}>
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() =>
+                    update({
+                      [control.key]: Math.max(
+                        control.min,
+                        glow[control.key] - control.step,
+                      ),
+                    })
+                  }
+                  style={styles.adjustButton}
+                >
+                  <Text style={styles.adjustText}>−</Text>
+                </Pressable>
+
+                <Text style={styles.value}>
+                  {glow[control.key]}{control.suffix}
+                </Text>
+
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() =>
+                    update({
+                      [control.key]: Math.min(
+                        control.max,
+                        glow[control.key] + control.step,
+                      ),
+                    })
+                  }
+                  style={styles.adjustButton}
+                >
+                  <Text style={styles.adjustText}>+</Text>
+                </Pressable>
+              </View>
+            </View>
+          ))}
+        </>
+      ) : (
+        <Text style={styles.hint}>
+          Turn on to edit glow colour, intensity, spread and opacity.
+        </Text>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  panel: {
+    backgroundColor: '#111318',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#252932',
+    padding: 14,
+    marginBottom: 12,
+  },
+  heading: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+  title: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '800',
+    letterSpacing: 1,
+  },
+  subtitle: {
+    color: '#858B98',
+    fontSize: 10,
+    marginTop: 4,
+  },
+  toggle: {
+    minWidth: 54,
+    alignItems: 'center',
+    paddingVertical: 7,
+    paddingHorizontal: 12,
+    borderRadius: 8,
+    backgroundColor: '#252932',
+  },
+  toggleActive: {
+    backgroundColor: '#C8F36B',
+  },
+  toggleText: {
+    color: '#AEB4C0',
+    fontSize: 10,
+    fontWeight: '800',
+  },
+  toggleTextActive: {
+    color: '#090A0C',
+  },
+  label: {
+    color: '#858B98',
+    fontSize: 9,
+    fontWeight: '800',
+    letterSpacing: 0.7,
+  },
+  swatches: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+    marginTop: 10,
+    marginBottom: 14,
+  },
+  swatch: {
+    width: 25,
+    height: 25,
+    borderRadius: 13,
+    borderWidth: 1,
+    borderColor: '#555B66',
+  },
+  swatchSelected: {
+    borderColor: C.lime,
+    borderWidth: 3,
+  },
+  controlRow: {
+    minHeight: 42,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderTopWidth: 1,
+    borderTopColor: '#252932',
+  },
+  adjuster: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  adjustButton: {
+    width: 30,
+    height: 30,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+    backgroundColor: '#20242C',
+  },
+  adjustText: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '600',
+  },
+  value: {
+    minWidth: 52,
+    textAlign: 'center',
+    color: '#FFFFFF',
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  hint: {
+    color: '#858B98',
+    fontSize: 11,
+    lineHeight: 17,
+  },
+});

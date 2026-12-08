@@ -1,0 +1,59 @@
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { C } from '../theme/colors';
+
+export default function SettingsScreen() {
+  return (
+    <View style={styles.container}>
+      <View style={styles.icon}>
+        <Ionicons name="settings-outline" size={28} color={C.lime} />
+      </View>
+      <Text style={styles.title}>Settings</Text>
+      <Text style={styles.description}>
+        Your Popline preferences and creative workspace controls.
+      </Text>
+      <Text style={styles.comingSoon}>COMING SOON</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 25,
+    paddingVertical: 100,
+  },
+  icon: {
+    width: 58,
+    height: 58,
+    borderRadius: 20,
+    backgroundColor: '#22291B',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 17,
+  },
+  title: {
+    color: C.white,
+    fontSize: 34,
+    fontWeight: '900',
+    letterSpacing: -1.5,
+    marginTop: 7,
+  },
+  description: {
+    color: C.muted,
+    fontSize: 11,
+    lineHeight: 18,
+    textAlign: 'center',
+    marginTop: 9,
+  },
+  comingSoon: {
+    color: C.lime,
+    fontSize: 9,
+    fontWeight: '900',
+    letterSpacing: 2,
+    marginTop: 22,
+  },
+});

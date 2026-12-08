@@ -1,0 +1,60 @@
+import React from 'react';
+import { Pressable, Text, View } from 'react-native';
+import { C } from '../../../theme/colors';
+
+type Props = {
+  value: number;
+  onChange: (angle: number) => void;
+};
+
+const angles = [0, 45, 90, 135, 180, 225, 270, 315];
+
+export function RotationPresets({ value, onChange }: Props) {
+  const normalized = ((Math.round(value) % 360) + 360) % 360;
+
+  return (
+    <View style={{ marginBottom: 12 }}>
+      <Text style={{
+        color: C.muted,
+        fontSize: 10,
+        fontWeight: '700',
+        marginBottom: 8,
+      }}>
+        QUICK ROTATION
+      </Text>
+      <View style={{
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        gap: 7,
+      }}>
+        {angles.map((angle) => {
+          const active = normalized === angle;
+          return (
+            <Pressable
+              key={angle}
+              onPress={() => onChange(angle)}
+              style={{
+                minWidth: 48,
+                paddingHorizontal: 9,
+                paddingVertical: 9,
+                alignItems: 'center',
+                borderRadius: 9,
+                borderWidth: 1,
+                borderColor: active ? C.lime : '#343A45',
+                backgroundColor: active ? '#303820' : '#171A20',
+              }}
+            >
+              <Text style={{
+                color: active ? C.lime : C.muted,
+                fontSize: 11,
+                fontWeight: '700',
+              }}>
+                {angle}°
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+}

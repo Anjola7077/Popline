@@ -1,0 +1,113 @@
+import React, { useMemo } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import type { CanvasElement } from '../../../types/project';
+import type { PoplineTemplate } from '../data/templates';
+
+type Props = {
+  template: PoplineTemplate;
+};
+
+export default function TemplatePreview({ template }: Props) {
+  const design = useMemo(() => template.createDesign(), [template]);
+  const isStory = design.height > design.width;
+  const canvasWidth = isStory ? 79 : 112;
+  const canvasHeight = isStory ? 140 : 112;
+  const scale = canvasWidth / design.width;
+
+  return (
+    <View style={styles.frame}>
+      <View
+        style={[
+          styles.canvas,
+          {
+            width: canvasWidth,
+            height: canvasHeight,
+            backgroundColor: design.background,
+          },
+        ]}
+      >
+        {design.elements.map((element) => {
+          if (element.type === 'text') {
+            return (
+              <Text
+                key={element.id}
+                numberOfLines={Math.max(1, Math.ceil((element.height ?? 100) / (element.fontSize * 1.2)))}
+                style={[
+                  styles.element,
+                  {
+                    left: element.x * scale,
+                    top: element.y * scale,
+                    width: (element.width ?? design.width) * scale,
+                    height: (element.height ?? 100) * scale,
+                    color: element.color,
+                    fontSize: Math.max(3, Math.min(18, element.fontSize * scale)),
+                    fontWeight: element.fontWeight ?? '700',
+                    fontStyle: element.fontStyle ?? 'normal',
+                    textAlign: element.align,
+                    letterSpacing: element.letterSpacing
+                      ? Math.max(0, element.letterSpacing * scale)
+                      : 0,
+                    opacity: (element.opacity ?? 100) / 100,
+                    transform: element.rotation
+                      ? [{ rotate: element.rotation + 'deg' }]
+                      : undefined,
+                  },
+                ]}
+              >
+                {element.content}
+              </Text>
+            );
+          }
+
+          const shape = element as Exclude<CanvasElement, { type: 'text' }>;
+          return (
+            <View
+              key={shape.id}
+              style={[
+                styles.element,
+                {
+                  left: shape.x * scale,
+                  top: shape.y * scale,
+                  width: shape.width * scale,
+                  height: shape.height * scale,
+                  backgroundColor: shape.color,
+                  opacity: (shape.opacity ?? 100) / 100,
+                  borderRadius:
+                    shape.type === 'circle'
+                      ? 999
+                      : Math.min((shape.cornerRadius ?? 0) * scale, 12),
+                  borderWidth: shape.borderWidth
+                    ? Math.max(0.5, shape.borderWidth * scale)
+                    : 0,
+                  borderColor: shape.borderColor ?? 'transparent',
+                  transform: shape.rotation
+                    ? [{ rotate: shape.rotation + 'deg' }]
+                    : undefined,
+                },
+              ]}
+            />
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  frame: {
+    width: 124,
+    height: 148,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  canvas: {
+    position: 'relative',
+    borderRadius: 9,
+    overflow: 'hidden',
+  },
+  element: {
+    position: 'absolute',
+    textAlignVertical: 'center',
+    includeFontPadding: false,
+  },
+});
