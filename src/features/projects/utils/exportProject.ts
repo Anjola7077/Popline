@@ -1,9 +1,42 @@
 import { Alert, View } from 'react-native';
 import type React from 'react';
-import * as MediaLibrary from 'expo-media-library';
+import * as MediaLibrary from 'expo-media-library/legacy';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import { captureRef } from 'react-native-view-shot';
+
+type ExportShareOptions = {
+  mimeType: string;
+  dialogTitle: string;
+  UTI: string;
+};
+
+let shareRequestInProgress = false;
+
+async function shareExport(
+  uri: string,
+  options: ExportShareOptions,
+  unavailableMessage: string,
+): Promise<void> {
+  if (shareRequestInProgress) {
+    throw new Error('A share request is already in progress. Please wait.');
+  }
+
+  shareRequestInProgress = true;
+
+  try {
+    const available = await Sharing.isAvailableAsync();
+
+    if (!available) {
+      throw new Error(unavailableMessage);
+    }
+
+    await Sharing.shareAsync(uri, options);
+  } finally {
+    shareRequestInProgress = false;
+  }
+}
+
 
 export async function exportCanvasPng(
   canvas: React.ElementRef<typeof View> | null,
@@ -47,16 +80,15 @@ export async function shareCanvasPng(
     height,
   });
 
-  const available = await Sharing.isAvailableAsync();
-  if (!available) {
-    throw new Error('Sharing is not available on this device.');
-  }
-
-  await Sharing.shareAsync(uri, {
-    mimeType: 'image/png',
-    dialogTitle: 'Share Popline design',
-    UTI: 'public.png',
-  });
+  await shareExport(
+    uri,
+    {
+      mimeType: 'image/png',
+      dialogTitle: 'Share Popline design',
+      UTI: 'public.png',
+    },
+    'Sharing is not available on this device.',
+  );
 }
 
 export async function exportCanvasPdf(
@@ -108,16 +140,15 @@ export async function exportCanvasPdf(
     height,
   });
 
-  const available = await Sharing.isAvailableAsync();
-  if (!available) {
-    throw new Error('Sharing is not available to export the PDF on this device.');
-  }
-
-  await Sharing.shareAsync(file.uri, {
-    mimeType: 'application/pdf',
-    dialogTitle: 'Export Popline PDF',
-    UTI: 'com.adobe.pdf',
-  });
+  await shareExport(
+    file.uri,
+    {
+      mimeType: 'application/pdf',
+      dialogTitle: 'Export Popline PDF',
+      UTI: 'com.adobe.pdf',
+    },
+    'Sharing is not available to export the PDF on this device.',
+  );
 }
 
 export function showExportError(error: unknown) {
