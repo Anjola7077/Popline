@@ -6,8 +6,8 @@
 
 A creative studio for designing, editing, and bringing ideas to life — right from your phone.
 
-[![Download source](https://img.shields.io/badge/⬇️%20Download%20Source-18181b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Anjola7077/Popline/archive/refs/heads/master.zip)
-[![Browse the code](https://img.shields.io/badge/Browse%20the%20code-View%20on%20GitHub-C8F36B?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Anjola7077/Popline)
+[![Download Popline APK](https://img.shields.io/badge/⬇️%20Download%20Popline%20APK-18181b?style=for-the-badge&logo=android&logoColor=C8F36B)](https://github.com/Anjola7077/Popline/releases/download/Poplinev1.0.1/application-3d782969-2eae-4dd1-a323-19f5f987c852.apk)
+[![Explore the source](https://img.shields.io/badge/View%20Source-C8F36B?style=for-the-badge&logo=github&logoColor=18181b)](https://github.com/Anjola7077/Popline)
 
 <br />
 
@@ -29,16 +29,17 @@ A creative studio for designing, editing, and bringing ideas to life — right f
 
 ## 📥 Download
 
-Use the **Download Source** button above to get the latest source as a ZIP file, or clone the repository:
+### Android
 
-```bash
-git clone https://github.com/Anjola7077/Popline.git
-cd Popline
-```
+Download the latest **Popline v1.0.1** Android APK:
 
-> **Looking for an installable app?** The download button provides the project source, not a prebuilt APK. You can run Popline locally using the steps below, or build an Android preview APK with EAS Build.
+<a href="https://github.com/Anjola7077/Popline/releases/download/Poplinev1.0.1/application-3d782969-2eae-4dd1-a323-19f5f987c852.apk">
+  <img src="https://img.shields.io/badge/⬇️%20DOWNLOAD%20ANDROID%20APK-C8F36B?style=for-the-badge&logo=android&logoColor=18181b" alt="Download Popline for Android">
+</a>
 
-## 🚀 Run locally
+After downloading, open the APK on your Android device and allow installation from your browser or file manager if prompted.
+
+## 🚀 Run the source locally
 
 ### Requirements
 
@@ -46,9 +47,9 @@ cd Popline
 - Expo tooling (used through `npx` below)
 - Expo Go or an appropriate development build for your target device
 
-### Start the app
-
 ```bash
+git clone https://github.com/Anjola7077/Popline.git
+cd Popline
 npm install
 npx expo start
 ```
@@ -65,13 +66,11 @@ npm run web
 
 ## 📦 Build an Android preview APK
 
-The repository includes an EAS `preview` profile configured for an APK. Install or invoke the EAS CLI, sign in, and start a build:
+The repository includes an EAS `preview` profile configured for an APK:
 
 ```bash
 npx eas-cli build --platform android --profile preview
 ```
-
-When the build finishes, EAS provides a link to download the APK. You may need to configure your Expo account and project credentials first.
 
 ## 🧰 Built with
 
