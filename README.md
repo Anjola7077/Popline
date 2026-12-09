@@ -27,6 +27,45 @@ A creative studio for designing, editing, and bringing ideas to life — right f
 - **Export and share** — save designs as PNG, export PDF, or share a PNG.
 - **Find inspiration** — browse templates across Social, Business, and Typography categories.
 
+## 📱 Inside Popline
+
+A visual look at the creative workflow across Popline's home, projects, explore, and settings screens.
+
+<table>
+<tr>
+<td width="50%" align="center">
+
+### Your creative space
+
+<img src="https://github.com/Anjola7077/Popline/assets/IMAGE-NUMBER-1.png" alt="Popline home screen" width="100%">
+
+</td>
+<td width="50%" align="center">
+
+### Projects
+
+<img src="https://github.com/Anjola7077/Popline/assets/IMAGE-NUMBER-2.png" alt="Popline projects screen" width="100%">
+
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+
+### Explore
+
+<img src="https://github.com/Anjola7077/Popline/assets/IMAGE-NUMBER-3.png" alt="Popline explore screen" width="100%">
+
+</td>
+<td width="50%" align="center">
+
+### Settings
+
+<img src="https://github.com/Anjola7077/Popline/assets/IMAGE-NUMBER-4.png" alt="Popline settings screen" width="100%">
+
+</td>
+</tr>
+</table>
+
 ## 📥 Download
 
 ### Android
