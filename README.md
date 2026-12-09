@@ -27,9 +27,7 @@ A creative studio for designing, editing, and bringing ideas to life — right f
 - **Export and share** — save designs as PNG, export PDF, or share a PNG.
 - **Find inspiration** — browse templates across Social, Business, and Typography categories.
 
-## 📱 Inside Popline
-
-A visual look at the creative workflow across Popline's home, projects, explore, and settings screens.
+## 📱 App Screenshots
 
 <table>
 <tr>
@@ -37,30 +35,85 @@ A visual look at the creative workflow across Popline's home, projects, explore,
 
 ### Your creative space
 
-<img src="https://github.com/Anjola7077/Popline/assets/IMAGE-NUMBER-1.png" alt="Popline home screen" width="100%">
+<img src="docs/screenshots/01-home.png" alt="Popline home screen" width="100%">
 
 </td>
 <td width="50%" align="center">
 
-### Projects
+### Your projects
 
-<img src="https://github.com/Anjola7077/Popline/assets/IMAGE-NUMBER-2.png" alt="Popline projects screen" width="100%">
+<img src="docs/screenshots/02-projects.png" alt="Popline projects screen" width="100%">
 
 </td>
 </tr>
 <tr>
 <td width="50%" align="center">
 
-### Explore
+### Explore templates
 
-<img src="https://github.com/Anjola7077/Popline/assets/IMAGE-NUMBER-3.png" alt="Popline explore screen" width="100%">
+<img src="docs/screenshots/03-explore.png" alt="Popline explore screen" width="100%">
 
 </td>
 <td width="50%" align="center">
 
-### Settings
+### Personalize your workspace
 
-<img src="https://github.com/Anjola7077/Popline/assets/IMAGE-NUMBER-4.png" alt="Popline settings screen" width="100%">
+<img src="docs/screenshots/04-settings.png" alt="Popline settings screen" width="100%">
+
+</td>
+</tr>
+</table>
+
+## 🎨 Build it in the editor
+
+From starting a project to arranging every layer, Popline keeps the creative tools close at hand.
+
+<table>
+<tr>
+<td width="50%" align="center">
+
+### Choose a format
+
+<img src="docs/screenshots/05-create-modal.png" alt="Create a Popline project" width="100%">
+
+</td>
+<td width="50%" align="center">
+
+### Add elements
+
+<img src="docs/screenshots/06-editor-add.png" alt="Popline editor add tools" width="100%">
+
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+
+### Add text and images
+
+<img src="docs/screenshots/07-editor-add.png" alt="Popline editor element tools" width="100%">
+
+</td>
+<td width="50%" align="center">
+
+### Fine-tune the design
+
+<img src="docs/screenshots/08-editor-edit.png" alt="Popline editor controls" width="100%">
+
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+
+### Arrange layers
+
+<img src="docs/screenshots/09-editor-arrange.png" alt="Popline layer arrangement" width="100%">
+
+</td>
+<td width="50%" align="center">
+
+### Customize the canvas
+
+<img src="docs/screenshots/10-editor-canvas.png" alt="Popline canvas settings" width="100%">
 
 </td>
 </tr>
